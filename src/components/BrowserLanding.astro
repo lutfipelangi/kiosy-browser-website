@@ -1,0 +1,894 @@
+---
+const { lang = 'id' } = Astro.props;
+const en = lang === 'en';
+const releaseUrl = 'https://github.com/lutfipelangi/KiosyBrowser/releases/latest';
+const base = en ? '/en/' : '/';
+
+const t = en ? {
+  nav: ['Experience', 'Features', 'Download', 'FAQ'],
+  download: 'Download',
+  eyebrow: 'A MORE FOCUSED WAY TO BROWSE',
+  title: 'A lightweight browser.<br /><span>A faster way to explore.</span>',
+  intro: 'Kiosy is a free 3.7 MB web browser for Windows 10 and 11, written in Rust. Lightweight by design, with efficient memory management to keep browsing responsive.',
+  cta: 'Get Kiosy Browser',
+  explore: 'Discover the features',
+  platform: 'Designed for Windows 10 & 11 · 64-bit',
+  preview: 'A clearer space for the things you do online.',
+  introLabel: 'THE KIOSY EXPERIENCE',
+  introTitle: 'Less distraction.<br /><span>More possibility.</span>',
+  introText: 'A browser should help you get where you want to go. Kiosy brings together a focused interface and practical tools that help you manage your browsing, your tabs and your computer resources.',
+  featureLabel: 'BUILT FOR EVERYDAY USE',
+  featureTitle: 'Small details.<br /><span>A better experience.</span>',
+  featureText: 'Useful features designed around the way you actually browse.',
+  features: [
+    ['01', 'Ultra-Lightweight & Fast', 'A lightweight approach designed to keep everyday browsing responsive and comfortable. Kiosy aims to use fewer resources while keeping the experience straightforward.'],
+    ['02', 'Flash Tabs', 'Open a private browsing tab that automatically closes after your chosen time. Its browsing history and cookies are cleared when the tab closes. Use Ctrl + Shift + E to access the shortcut.'],
+    ['03', 'Hibernate', 'Put inactive tabs to sleep together to help save memory. Your tabs remain available, so you can return to them when you need them.'],
+    ['04', 'Dynamic Themes', 'Give your browser a look that feels right to you. Explore a clean interface with space-inspired visual styling and theme options.'],
+  ],
+  flashLabel: 'PRIVATE BROWSING, MADE PRACTICAL',
+  flashTitle: 'Your private session.<br /><span>On your schedule.</span>',
+  flashText: 'Flash Tabs helps you keep temporary browsing separate from your regular tabs. Set a timer, use the private tab and let Kiosy close it automatically when the time is up.',
+  flashPoints: ['Automatic closing after the selected timer', 'Browsing history and cookies cleared when closed', 'Quick access with Ctrl + Shift + E'],
+  hibernateLabel: 'MAKE ROOM FOR WHAT MATTERS',
+  hibernateTitle: 'Too many tabs?<br /><span>Let them rest.</span>',
+  hibernateText: 'When your browsing session gets busy, inactive tabs do not always need to stay active. Hibernate lets you put inactive tabs to sleep together without closing them, helping you manage memory while keeping your work within reach.',
+  hibernatePoints: ['Put inactive tabs to sleep', 'Keep tabs available for later', 'A practical way to manage busy sessions'],
+  themesLabel: 'YOUR BROWSER, YOUR ATMOSPHERE',
+  themesTitle: 'A calmer space<br /><span>to explore.</span>',
+  themesText: 'Kiosy brings a clean, space-inspired interface together with dynamic visual themes. Choose a look that suits your mood and make your browsing space feel more personal.',
+  settings: 'Open browser settings',
+  downloadLabel: 'READY WHEN YOU ARE',
+  downloadTitle: 'Choose how<br /><span>you get started.</span>',
+  downloadText: 'Download Kiosy Browser for Windows 10 and Windows 11 (64-bit). Both options are available from the official release page.',
+  recommended: 'RECOMMENDED',
+  installerTitle: 'Windows Installer',
+  installerFile: 'KiosyBrowser-Setup.exe',
+  installerText: 'The recommended option for most users. Install Kiosy Browser on your PC with Desktop and Start Menu shortcuts.',
+  installerPoints: ['Standard Windows installation', 'Desktop shortcut', 'Start Menu shortcut'],
+  installerButton: 'Download Installer',
+  portableLabel: 'NO INSTALLATION',
+  portableTitle: 'Portable Edition',
+  portableFile: 'KiosyBrowser-Portable.zip',
+  portableText: 'Prefer not to install? Download the ZIP archive, extract its contents and run the browser.',
+  portablePoints: ['No installation wizard', 'Extract and run', 'Convenient for portable use'],
+  portableButton: 'Download Portable',
+  requirements: 'SYSTEM REQUIREMENTS',
+  requirementText: 'Windows 10 or Windows 11 · 64-bit',
+  faqLabel: 'GOOD TO KNOW',
+  faqTitle: 'Frequently asked<br /><span>questions.</span>',
+  faq: [
+    ['What is Kiosy Browser?', 'Kiosy Browser is a Windows web browser designed around a lightweight, focused browsing experience and practical tab management features.'],
+    ['Which operating systems are supported?', 'Kiosy Browser is intended for Windows 10 and Windows 11, 64-bit.'],
+    ['What is the difference between Installer and Portable?', 'The Installer uses a standard Windows installation process and creates shortcuts. The Portable edition comes as a ZIP archive that you extract before running.'],
+    ['What does Flash Tabs do?', 'Flash Tabs is a private tab feature that closes automatically after a selected timer and clears its browsing history and cookies when it closes.'],
+    ['Does Hibernate close my tabs?', 'No. Hibernate puts inactive tabs to sleep without closing them, so you can return to them later.'],
+    ['Where can I get the latest version?', 'Use the official GitHub Releases page linked on this website to find the latest available version and its download files.'],
+  ],
+  closingTitle: 'Make room for<br /><span>a better browsing day.</span>',
+  closingText: 'Discover a more focused way to explore the web with Kiosy Browser.',
+  closingButton: 'Download Kiosy',
+  footer: 'A more focused way to explore the web.',
+  home: 'Kiosy ecosystem',
+  rights: 'All rights reserved.'
+} : {
+  nav: ['Pengalaman', 'Fitur', 'Download', 'FAQ'],
+  download: 'Unduh',
+  eyebrow: 'PENGALAMAN BROWSING YANG LEBIH FOKUS',
+  title: 'Browser ringan.<br /><span>Menjelajah lebih cepat.</span>',
+  intro: 'Kiosy adalah browser gratis berukuran 3,7 MB untuk Windows 10 dan 11, dibangun dengan Rust. Dirancang ringan dengan pengelolaan memori yang efisien agar browsing tetap responsif.',
+  cta: 'Dapatkan Kiosy Browser',
+  explore: 'Jelajahi fitur',
+  platform: 'Dirancang untuk Windows 10 & 11 · 64-bit',
+  preview: 'Ruang yang lebih nyaman untuk aktivitas online.',
+  introLabel: 'PENGALAMAN KIOSY',
+  introTitle: 'Lebih sedikit gangguan.<br /><span>Lebih banyak kemungkinan.</span>',
+  introText: 'Browser seharusnya membantu kamu mencapai tujuan. Kiosy memadukan antarmuka yang fokus dengan fitur praktis untuk mengelola aktivitas browsing, tab, dan sumber daya komputer.',
+  featureLabel: 'DIRANCANG UNTUK KESEHARIAN',
+  featureTitle: 'Detail sederhana.<br /><span>Pengalaman lebih baik.</span>',
+  featureText: 'Fitur berguna yang dirancang mengikuti cara kamu menjelajah internet.',
+  features: [
+    ['01', 'Ringan & Cepat', 'Pendekatan ringan yang dirancang agar aktivitas browsing sehari-hari tetap responsif dan nyaman. Kiosy berupaya menggunakan sumber daya secara efisien dengan pengalaman yang sederhana.'],
+    ['02', 'Flash Tabs · Tab Kilat', 'Buka tab browsing privat yang otomatis tertutup setelah waktu yang kamu tentukan. Riwayat penjelajahan dan cookie dibersihkan ketika tab ditutup. Gunakan pintasan Ctrl + Shift + E untuk akses cepat.'],
+    ['03', 'Hibernate · Padamkan', 'Tidurkan tab-tab yang tidak aktif sekaligus untuk membantu menghemat memori. Tab tetap tersedia sehingga kamu bisa membukanya kembali saat dibutuhkan.'],
+    ['04', 'Tema Dinamis', 'Berikan tampilan browser sesuai seleramu. Nikmati antarmuka bersih dengan gaya visual bertema luar angkasa dan pilihan tema.'],
+  ],
+  flashLabel: 'BROWSING PRIVAT LEBIH PRAKTIS',
+  flashTitle: 'Sesi privat milikmu.<br /><span>Atur waktunya.</span>',
+  flashText: 'Flash Tabs membantu memisahkan aktivitas browsing sementara dari tab reguler. Tentukan timer, gunakan tab privat, dan biarkan Kiosy menutupnya secara otomatis ketika waktunya habis.',
+  flashPoints: ['Menutup tab otomatis sesuai timer pilihan', 'Riwayat browsing dan cookie dibersihkan saat ditutup', 'Akses cepat dengan Ctrl + Shift + E'],
+  hibernateLabel: 'BERI RUANG UNTUK YANG PENTING',
+  hibernateTitle: 'Terlalu banyak tab?<br /><span>Istirahatkan saja.</span>',
+  hibernateText: 'Ketika sesi browsing semakin ramai, tab yang tidak aktif tidak selalu harus terus berjalan. Hibernate memungkinkan kamu menidurkan tab-tab tidak aktif sekaligus tanpa menutupnya. Dengan begitu, kamu dapat membantu mengelola memori sambil tetap menyimpan tab untuk digunakan kembali.',
+  hibernatePoints: ['Tidurkan tab yang sedang tidak aktif', 'Tab tetap tersedia untuk dibuka kembali', 'Cara praktis mengelola sesi browsing yang ramai'],
+  themesLabel: 'BROWSER-MU, SUASANAMU',
+  themesTitle: 'Ruang yang nyaman<br /><span>untuk menjelajah.</span>',
+  themesText: 'Kiosy memadukan antarmuka bersih bertema luar angkasa dengan tampilan visual dinamis. Pilih suasana yang sesuai dengan seleramu dan buat ruang browsing terasa lebih personal.',
+  settings: 'Buka pengaturan browser',
+  downloadLabel: 'SIAP SAAT KAMU BUTUHKAN',
+  downloadTitle: 'Pilih cara<br /><span>memulai.</span>',
+  downloadText: 'Unduh Kiosy Browser untuk Windows 10 dan Windows 11 (64-bit). Kedua pilihan tersedia melalui halaman rilis resmi.',
+  recommended: 'DIREKOMENDASIKAN',
+  installerTitle: 'Windows Installer',
+  installerFile: 'KiosyBrowser-Setup.exe',
+  installerText: 'Pilihan yang direkomendasikan untuk sebagian besar pengguna. Instal Kiosy Browser di PC dengan shortcut Desktop dan Start Menu.',
+  installerPoints: ['Instalasi standar Windows', 'Shortcut Desktop', 'Shortcut Start Menu'],
+  installerButton: 'Unduh Installer',
+  portableLabel: 'TANPA INSTALASI',
+  portableTitle: 'Edisi Portable',
+  portableFile: 'KiosyBrowser-Portable.zip',
+  portableText: 'Tidak ingin melakukan instalasi? Unduh arsip ZIP, ekstrak isinya, kemudian jalankan browser.',
+  portablePoints: ['Tanpa proses instalasi', 'Ekstrak lalu jalankan', 'Praktis untuk penggunaan portable'],
+  portableButton: 'Unduh Portable',
+  requirements: 'PERSYARATAN SISTEM',
+  requirementText: 'Windows 10 atau Windows 11 · 64-bit',
+  faqLabel: 'INFORMASI PENTING',
+  faqTitle: 'Pertanyaan yang<br /><span>sering diajukan.</span>',
+  faq: [
+    ['Apa itu Kiosy Browser?', 'Kiosy Browser adalah browser web untuk Windows yang dirancang dengan pengalaman browsing ringan, fokus, dan fitur pengelolaan tab yang praktis.'],
+    ['Sistem operasi apa yang didukung?', 'Kiosy Browser ditujukan untuk Windows 10 dan Windows 11 versi 64-bit.'],
+    ['Apa perbedaan Installer dan Portable?', 'Installer menggunakan proses instalasi Windows standar dan membuat shortcut. Edisi Portable tersedia dalam arsip ZIP yang perlu diekstrak sebelum dijalankan.'],
+    ['Apa fungsi Flash Tabs?', 'Flash Tabs adalah fitur tab privat yang akan tertutup otomatis setelah timer yang dipilih berakhir dan membersihkan riwayat browsing serta cookie ketika ditutup.'],
+    ['Apakah Hibernate menutup tab?', 'Tidak. Hibernate menidurkan tab yang tidak aktif tanpa menutupnya sehingga kamu dapat menggunakannya kembali nanti.'],
+    ['Di mana mendapatkan versi terbaru?', 'Gunakan halaman GitHub Releases resmi yang tersedia melalui tautan di website ini untuk menemukan versi terbaru dan file unduhannya.'],
+  ],
+  closingTitle: 'Beri ruang untuk<br /><span>hari browsing yang lebih baik.</span>',
+  closingText: 'Temukan pengalaman menjelajah web yang lebih fokus bersama Kiosy Browser.',
+  closingButton: 'Unduh Kiosy',
+  footer: 'Cara yang lebih fokus untuk menjelajahi dunia web.',
+  home: 'Ekosistem Kiosy',
+  rights: 'Hak cipta dilindungi.'
+};
+
+const baseUrl = 'https://browser.kiosy.my.id';
+---
+
+<!doctype html>
+<html lang={en ? 'en' : 'id'}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1019" />
+  <title>Kiosy Browser — {en ? 'Browse freely. Stay in control.' : 'Jelajahi web. Tetap pegang kendali.'}</title>
+  <meta name="description" content={t.intro} />
+  <link rel="icon" href="/kiosy-browser.ico" sizes="any" />
+  <link rel="canonical" href={`${baseUrl}${base}`} />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href={base} aria-label="Kiosy Browser">
+      <img src="/kiosy-browser-logo.png" alt="Kiosy Browser logo" />
+      <span>KIOSY <small>BROWSER</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#experience">{t.nav[0]}</a>
+      <a href="#features">{t.nav[1]}</a>
+      <a href="#download">{t.nav[2]}</a>
+      <a href="#faq">{t.nav[3]}</a>
+    </nav>
+    <div class="header-actions">
+      <a class="language" href={en ? '/' : '/en/'}>{en ? 'ID' : 'EN'}</a>
+      <a class="header-button" href={releaseUrl}>{t.download} <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>{t.eyebrow}</div>
+        <h1 set:html={t.title}></h1>
+        <p>{t.intro}</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href={releaseUrl}>{t.cta} <span>↗</span></a>
+          <a class="button button-outline" href="#features">{t.explore} <span>↓</span></a>
+        </div>
+        <div class="platform"><span class="windows-symbol">⊞</span>{t.platform}</div>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-topline"><span>KIOSY / BROWSER</span><span>01 — EXPLORE</span></div>
+        <div class="browser-frame">
+          <div class="browser-top">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <div class="mock-tab"><b>K</b> Kiosy Browser</div>
+            <div class="mock-tab inactive">New tab</div>
+            <span class="tab-plus">+</span>
+          </div>
+          <div class="browser-toolbar">
+            <span>←</span><span>→</span><span>↻</span>
+            <div class="address-bar"><span>⌕</span> Search or enter website address</div>
+            <span>☆</span><span>⋮</span>
+          </div>
+          <div class="browser-home">
+            <img src="/kiosy-browser-logo.png" alt="" />
+            <div class="browser-welcome">Hello, <span>Explorer.</span></div>
+            <p>{t.preview}</p>
+            <div class="mock-search"><span>⌕</span> Search the web <span class="enter">↵</span></div>
+            <div class="mock-shortcuts"><span>◈</span><span>▦</span><span>✦</span></div>
+          </div>
+          <div class="browser-status"><span>●</span> Kiosy Browser <span>Designed for focus</span></div>
+        </div>
+        <div class="art-bottomline"><span>DESIGNED TO FEEL LIGHT</span><span>EST. KIOSY</span></div>
+      </div>
+    </section>
+
+    <section class="intro-section section" id="experience">
+      <div class="section-kicker">{t.introLabel}</div>
+      <div class="intro-layout">
+        <h2 set:html={t.introTitle}></h2>
+        <p>{t.introText}</p>
+      </div>
+      <div class="intro-rule">
+        <span>01</span><div></div><span>KIOSY BROWSER</span>
+      </div>
+    </section>
+
+    <section class="features-section section" id="features">
+      <div class="section-heading">
+        <div class="section-kicker">{t.featureLabel}</div>
+        <h2 set:html={t.featureTitle}></h2>
+        <p>{t.featureText}</p>
+      </div>
+      <div class="feature-grid">
+        {t.features.map(([number, title, description], index) => (
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <span class="feature-number">{number}</span>
+              <span class="feature-symbol">{['◈', '◉', '▦', '✧'][index]}</span>
+            </div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <div class="feature-line"></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="detail-section flash-section">
+      <div class="detail-copy">
+        <div class="section-kicker">{t.flashLabel}</div>
+        <h2 set:html={t.flashTitle}></h2>
+        <p>{t.flashText}</p>
+        <ul>
+          {t.flashPoints.map(point => <li><span>✓</span>{point}</li>)}
+        </ul>
+      </div>
+      <div class="detail-visual flash-visual">
+        <div class="visual-heading"><span>FLASH TABS</span><span>PRIVATE SESSION</span></div>
+        <div class="private-window">
+          <div class="private-top"><span>◉</span> Private tab <span class="private-close">×</span></div>
+          <div class="private-content">
+            <div class="private-icon">◉</div>
+            <strong>Private browsing</strong>
+            <span>Temporary session</span>
+            <div class="timer-box"><small>AUTO CLOSE</small><b>05:00</b><span>Timer preview</span></div>
+          </div>
+          <div class="private-bottom"><span>FLASH TABS</span><span>Ctrl + Shift + E</span></div>
+        </div>
+        <div class="visual-caption">A PRIVATE SPACE, WITH A TIME LIMIT.</div>
+      </div>
+    </section>
+
+    <section class="detail-section hibernate-section">
+      <div class="detail-visual hibernate-visual">
+        <div class="visual-heading"><span>HIBERNATE</span><span>TAB MANAGEMENT</span></div>
+        <div class="tab-manager">
+          <div class="manager-title"><strong>Open tabs</strong><span>4 tabs</span></div>
+          <div class="tab-row active"><span class="tab-favicon">◈</span><span>Workspace overview</span><b>ACTIVE</b></div>
+          <div class="tab-row sleeping"><span class="tab-favicon">◇</span><span>Research & references</span><b>ASLEEP</b></div>
+          <div class="tab-row sleeping"><span class="tab-favicon">▣</span><span>Reading list</span><b>ASLEEP</b></div>
+          <div class="tab-row sleeping"><span class="tab-favicon">✧</span><span>Project inspiration</span><b>ASLEEP</b></div>
+          <div class="hibernate-action"><span>◌</span> Hibernate inactive tabs</div>
+        </div>
+        <div class="visual-caption">KEEP YOUR TABS. GIVE THEM A REST.</div>
+      </div>
+      <div class="detail-copy">
+        <div class="section-kicker">{t.hibernateLabel}</div>
+        <h2 set:html={t.hibernateTitle}></h2>
+        <p>{t.hibernateText}</p>
+        <ul>
+          {t.hibernatePoints.map(point => <li><span>✓</span>{point}</li>)}
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="complete-section section" id="complete">
+      <div class="complete-heading">
+        <div class="section-kicker">{en ? 'MORE TO DISCOVER' : 'LEBIH BANYAK UNTUK DIJELAJAHI'}</div>
+        <h2>{en ? 'What else is in Kiosy Browser?' : 'Apa saja yang ada di Kiosy Browser?'}</h2>
+        <p>{en ? 'A closer look at the experience, tools and download options included with Kiosy.' : 'Kenali lebih dekat pengalaman, fitur, dan pilihan download yang tersedia di Kiosy.'}</p>
+      </div>
+
+      <div class="complete-grid">
+        {[
+          [en ? 'Lightweight experience' : 'Pengalaman ringan', en ? 'Designed for comfortable everyday browsing.' : 'Dirancang untuk aktivitas browsing sehari-hari yang nyaman.'],
+          [en ? 'Flash Tabs' : 'Flash Tabs · Tab Kilat', en ? 'Temporary private tabs with an automatic closing timer.' : 'Tab privat sementara dengan timer penutupan otomatis.'],
+          [en ? 'Automatic cleanup' : 'Pembersihan otomatis', en ? 'Flash Tabs clears browsing history and cookies when the tab closes.' : 'Flash Tabs membersihkan riwayat dan cookie ketika tab ditutup.'],
+          [en ? 'Hibernate tabs' : 'Hibernate · Padamkan', en ? 'Put inactive tabs to sleep without closing them.' : 'Tidurkan tab yang tidak aktif tanpa menutupnya.'],
+          [en ? 'Manage your session' : 'Kelola sesi browsing', en ? 'Keep your tabs available and manage inactive browsing sessions.' : 'Pertahankan tab dan kelola sesi browsing yang tidak aktif.'],
+          [en ? 'Dynamic themes' : 'Tema dinamis', en ? 'Give the browser a visual style that suits your preference.' : 'Berikan tampilan browser sesuai dengan seleramu.'],
+          [en ? 'Space-inspired interface' : 'Antarmuka bertema luar angkasa', en ? 'A clean visual direction for a more focused browsing space.' : 'Tampilan bersih untuk ruang browsing yang lebih fokus.'],
+          [en ? 'Browser settings' : 'Pengaturan browser', en ? 'Access browser preferences through kiosy://settings.' : 'Akses preferensi browser melalui kiosy://settings.'],
+          [en ? 'Keyboard shortcut' : 'Pintasan keyboard', en ? 'Open Flash Tabs quickly with Ctrl + Shift + E.' : 'Buka Flash Tabs dengan cepat menggunakan Ctrl + Shift + E.'],
+          [en ? 'Windows support' : 'Dukungan Windows', en ? 'Designed for Windows 10 and Windows 11, 64-bit.' : 'Dirancang untuk Windows 10 dan Windows 11, 64-bit.'],
+          [en ? 'Installer edition' : 'Versi Installer', en ? 'Install the browser with Desktop and Start Menu shortcuts.' : 'Instal browser dengan shortcut Desktop dan Start Menu.'],
+          [en ? 'Portable edition' : 'Versi Portable', en ? 'Download the ZIP archive, extract it and run the browser.' : 'Unduh arsip ZIP, ekstrak, lalu jalankan browser.']
+        ].map(([title, description], i) => (
+          <article class="complete-item">
+            <span class="complete-index">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{title}</h3><p>{description}</p></div>
+          </article>
+        ))}
+      </div>
+
+      <div class="complete-previews">
+        <article class="preview-panel">
+          <div class="preview-window">
+            <div class="preview-bar"><span></span><span></span><span></span><b>Kiosy Browser</b></div>
+            <div class="preview-page">
+              <div class="preview-logo">K</div>
+              <strong>{en ? 'Your browsing space' : 'Ruang browsing-mu'}</strong>
+              <div class="preview-address">⌕ &nbsp; {en ? 'Search the web' : 'Jelajahi internet'}</div>
+              <div class="preview-tabs"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <p>{en ? 'A clean browser workspace designed to keep your everyday browsing simple.' : 'Ruang browser yang bersih untuk membuat aktivitas browsing sehari-hari terasa sederhana.'}</p>
+        </article>
+
+        <article class="preview-panel">
+          <div class="preview-window settings-preview">
+            <div class="preview-bar"><span></span><span></span><span></span><b>{en ? 'Appearance settings' : 'Pengaturan tampilan'}</b></div>
+            <div class="settings-page">
+              <div class="settings-sidebar"><i></i><i></i><i></i><i></i></div>
+              <div class="settings-content">
+                <strong>{en ? 'Appearance' : 'Tampilan'}</strong>
+                <small>{en ? 'Choose your atmosphere' : 'Pilih suasana tampilan'}</small>
+                <div class="theme-swatches"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="theme-previews"><b></b><b></b><b></b></div>
+              </div>
+            </div>
+          </div>
+          <p>{en ? 'Explore a personal visual atmosphere through the browser theme settings.' : 'Jelajahi suasana visual yang lebih personal melalui pengaturan tema browser.'}</p>
+        </article>
+      </div>
+
+      <div class="free-download">
+        <div>
+          <span class="section-kicker">{en ? 'NO COST TO GET STARTED' : 'TANPA BIAYA UNTUK MEMULAI'}</span>
+          <h3>{en ? 'Kiosy Browser is free to download.' : 'Kiosy Browser gratis untuk diunduh.'}</h3>
+          <p>{en ? 'Choose the installer or portable edition from the official release page.' : 'Pilih versi Installer atau Portable melalui halaman rilis resmi.'}</p>
+        </div>
+        <a class="button button-gold" href={releaseUrl}>{en ? 'Free Download' : 'Download Gratis'} <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="themes-section section">
+      <div class="themes-copy">
+        <div class="section-kicker">{t.themesLabel}</div>
+        <h2 set:html={t.themesTitle}></h2>
+        <p>{t.themesText}</p>
+        <a class="text-link" href="kiosy://settings">{t.settings} <span>↗</span></a>
+      </div>
+      <div class="theme-gallery">
+        <div class="theme-card theme-night"><span>NIGHT</span><div class="theme-orb"></div><b>Deep Space</b><small>01 / DARK</small></div>
+        <div class="theme-card theme-violet"><span>VIOLET</span><div class="theme-orb"></div><b>Cosmic Violet</b><small>02 / MOOD</small></div>
+        <div class="theme-card theme-amber"><span>AMBER</span><div class="theme-orb"></div><b>Golden Horizon</b><small>03 / WARM</small></div>
+      </div>
+    </section>
+
+    <section class="download-section section" id="download">
+      <div class="download-heading">
+        <div>
+          <div class="section-kicker">{t.downloadLabel}</div>
+          <h2 set:html={t.downloadTitle}></h2>
+        </div>
+        <p>{t.downloadText}</p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card recommended">
+          <div class="download-card-head"><span>{t.recommended}</span><span class="download-arrow">↗</span></div>
+          <div class="download-file-icon">EXE</div>
+          <h3>{t.installerTitle}</h3>
+          <code>{t.installerFile}</code>
+          <p>{t.installerText}</p>
+          <ul>{t.installerPoints.map(point => <li><span>✓</span>{point}</li>)}</ul>
+          <a class="button button-gold" href={releaseUrl}>{t.installerButton} <span>↗</span></a>
+        </article>
+        <article class="download-card">
+          <div class="download-card-head"><span>{t.portableLabel}</span><span class="download-arrow">↗</span></div>
+          <div class="download-file-icon zip-icon">ZIP</div>
+          <h3>{t.portableTitle}</h3>
+          <code>{t.portableFile}</code>
+          <p>{t.portableText}</p>
+          <ul>{t.portablePoints.map(point => <li><span>✓</span>{point}</li>)}</ul>
+          <a class="button button-outline" href={releaseUrl}>{t.portableButton} <span>↗</span></a>
+        </article>
+      </div>
+      <div class="system-note"><span>⊞</span><div><b>{t.requirements}</b><small>{t.requirementText}</small></div></div>
+      <p class="release-note">Downloads are provided through the official Kiosy Browser release page.</p>
+    </section>
+
+    <section class="faq-section section" id="faq">
+      <div class="faq-heading">
+        <div class="section-kicker">{t.faqLabel}</div>
+        <h2 set:html={t.faqTitle}></h2>
+        <p>Kiosy Browser · Information & support</p>
+      </div>
+      <div class="faq-list">
+        {t.faq.map(([question, answer], index) => (
+          <details class="faq-item">
+            <summary><span class="faq-index">{String(index + 1).padStart(2, '0')}</span><strong>{question}</strong><span class="faq-plus">+</span></summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="closing-mark">K</div>
+      <div class="section-kicker">KIOSY BROWSER</div>
+      <h2 set:html={t.closingTitle}></h2>
+      <p>{t.closingText}</p>
+      <a class="button button-gold" href={releaseUrl}>{t.closingButton} <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand" href={base}>
+        <img src="/kiosy-browser-logo.png" alt="" />
+        <span>KIOSY <small>BROWSER</small></span>
+      </a>
+      <p>{t.footer}</p>
+      <a href="https://kiosy.my.id">{t.home} ↗</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} Kiosy Browser. {t.rights}</span>
+      <span>WINDOWS 10 / 11 · 64-BIT</span>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:global(*){box-sizing:border-box}
+:global(html){scroll-behavior:smooth;scroll-padding-top:90px}
+:global(body){margin:0;background:#0b1019;color:#f4f5f7;font-family:'DM Sans',sans-serif;line-height:1.65}
+:global(a){color:inherit;text-decoration:none}
+:global(button){font:inherit}
+:global(::selection){background:#d9a64f;color:#111722}
+.site-header{height:82px;padding:0 7.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#0b1019;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font:700 15px 'Space Grotesk',sans-serif;letter-spacing:1.5px;white-space:nowrap}
+.brand img{width:43px;height:35px;object-fit:contain}
+.brand small{font-weight:400;color:#9ca6b3;font-size:11px;letter-spacing:1px}
+.main-nav{display:flex;gap:29px;color:#aeb7c3;font-size:12px}
+.main-nav a,.footer-main>a:last-child{transition:color .2s}
+.main-nav a:hover,.footer-main>a:last-child:hover{color:#e5b45e}
+.header-actions{display:flex;align-items:center;gap:20px;font-size:12px}
+.language{color:#aeb7c3}
+.header-button{padding:10px 17px;border:1px solid #c99a4c;border-radius:4px;color:#e7bd78}
+.header-button span{margin-left:8px}
+.hero{background:radial-gradient(ellipse at 78% 12%,#65345d 0%,transparent 42%),radial-gradient(ellipse at 92% 85%,#75402f 0%,transparent 40%),linear-gradient(115deg,#171426 0%,#29203a 48%,#42253b 100%);min-height:650px;padding:100px 7.5% 90px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:65px;overflow:hidden;border-bottom:1px solid #ffffff0d}
+.hero-copy{max-width:570px}
+.eyebrow,.section-kicker{font-size:10px;letter-spacing:2.4px;font-weight:700;color:#d9a64f}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow span{height:1px;width:25px;background:#d9a64f}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+h1{font-size:clamp(46px,5.2vw,72px);line-height:1.08;letter-spacing:-3.5px;margin:25px 0}
+h1 span,h2 span{color:#e3ad57}
+.hero-copy>p,.themes-copy>p,.download-heading>p,.faq-heading>p{color:#a1adbb;font-size:14px;line-height:1.95;max-width:490px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:31px}
+.button{min-height:46px;padding:12px 18px;border-radius:4px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:18px;transition:background .2s,border-color .2s,transform .2s}
+.button:hover{transform:translateY(-2px)}
+.button-gold{background:#d9a64f;color:#121821}
+.button-gold:hover{background:#efc477}
+.button-outline{border:1px solid #ffffff30;color:#e7eaf0}
+.button-outline:hover{border-color:#d9a64f}
+.platform{display:flex;align-items:center;gap:10px;color:#8995a4;font-size:11px;margin-top:25px}
+.windows-symbol{font-size:20px;color:#d5aa60}
+.hero-art{min-width:0}
+.art-topline,.art-bottomline{display:flex;justify-content:space-between;color:#788596;font-size:9px;letter-spacing:1.5px;margin:0 0 13px}
+.art-bottomline{margin:13px 0 0}
+.browser-frame{background:#111a26;border:1px solid #344252;border-radius:8px;overflow:hidden;box-shadow:0 30px 90px #0005}
+.browser-top{height:48px;background:#17212e;display:flex;align-items:center;gap:8px;padding:0 15px;border-bottom:1px solid #ffffff0b}
+.window-dots{display:flex;gap:5px;margin-right:10px}
+.window-dots i{width:7px;height:7px;border-radius:50%;background:#77818d}
+.mock-tab{height:32px;padding:6px 12px;background:#253343;border-radius:4px 4px 0 0;font-size:10px;color:#e8edf3}
+.mock-tab b{color:#e9b85f;margin-right:6px}
+.mock-tab.inactive{background:transparent;color:#788595}
+.tab-plus{color:#9ca8b6;margin-left:3px}
+.browser-toolbar{height:44px;display:flex;align-items:center;gap:14px;padding:0 16px;color:#8794a4;font-size:12px;border-bottom:1px solid #ffffff0c}
+.address-bar{flex:1;background:#202c3a;border-radius:4px;padding:7px 11px;font-size:10px;color:#9ca8b6}
+.address-bar span{color:#d9a64f;margin-right:7px}
+.browser-home{height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#1c3337 0%,#14202b 48%,#101823 100%)}
+.browser-home>img{width:94px;height:70px;object-fit:contain}
+.browser-welcome{font:600 27px 'Space Grotesk';margin-top:9px}
+.browser-welcome span{color:#e5b45e}
+.browser-home>p{font-size:10px;color:#9ba9b7;margin:5px 0 19px}
+.mock-search{width:55%;min-width:210px;padding:10px 13px;border:1px solid #ffffff24;border-radius:5px;color:#9eabb8;font-size:10px}
+.mock-search>span:first-child{color:#e3b45e;margin-right:8px}
+.enter{float:right}
+.mock-shortcuts{display:flex;gap:18px;margin-top:25px;color:#c5a46b}
+.browser-status{height:31px;padding:0 14px;display:flex;align-items:center;gap:7px;color:#8794a3;font-size:9px;border-top:1px solid #ffffff0b}
+.browser-status>span:first-child{font-size:7px;color:#80b8a3}
+.browser-status>span:last-child{margin-left:auto}
+.section{padding:110px 9%}
+.intro-section{padding-top:105px;padding-bottom:85px}
+.intro-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-top:20px}
+.intro-layout h2,.section-heading h2,.detail-copy h2,.themes-copy h2,.download-heading h2,.faq-heading h2,.closing-section h2{font-size:clamp(35px,4vw,53px);line-height:1.16;letter-spacing:-2px;margin:15px 0}
+.intro-layout>p{max-width:510px;color:#a3adba;font-size:14px;line-height:2}
+.intro-rule{display:flex;align-items:center;gap:15px;color:#8994a2;font-size:9px;letter-spacing:1.5px;margin-top:55px}
+.intro-rule div{height:1px;background:#ffffff1c;flex:1}
+.features-section{background:#101722;padding-top:105px;padding-bottom:115px}
+.section-heading{text-align:center;max-width:680px;margin:0 auto 48px}
+.section-heading h2{margin:15px 0}
+.section-heading>p{color:#9ca8b6;font-size:13px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1050px;margin:auto}
+.feature-card{min-height:245px;background:#151f2b;border:1px solid #ffffff10;padding:27px 29px;position:relative}
+.feature-card-top{display:flex;justify-content:space-between;align-items:center}
+.feature-number{font-size:10px;letter-spacing:2px;color:#d9a64f}
+.feature-symbol{font-size:23px;color:#d9a64f}
+.feature-card h3{font-size:20px;margin:27px 0 10px}
+.feature-card p{font-size:12px;line-height:1.9;color:#a1adbb;margin:0;max-width:470px}
+.feature-line{position:absolute;bottom:0;left:29px;width:35px;height:2px;background:#c99b50}
+.detail-section{padding:115px 10%;display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.flash-section{background:#0b1019}
+.hibernate-section{background:#101722}
+.detail-copy h2{margin:17px 0}
+.detail-copy>p{color:#a1adbb;font-size:13px;line-height:2;max-width:490px}
+.detail-copy ul,.download-card ul{list-style:none;padding:0;margin:25px 0 0}
+.detail-copy li,.download-card li{display:flex;gap:11px;align-items:flex-start;margin:12px 0;color:#c1c9d2;font-size:11px;line-height:1.7}
+.detail-copy li span,.download-card li span{color:#d9a64f;font-weight:700}
+.detail-visual{padding:21px;background:#141f2b;border:1px solid #ffffff12;min-width:0}
+.visual-heading{display:flex;justify-content:space-between;color:#8d9aa9;font-size:9px;letter-spacing:1.3px;margin-bottom:17px}
+.private-window{background:#1a2735;border:1px solid #354657;border-radius:5px;overflow:hidden}
+.private-top{height:42px;padding:0 14px;display:flex;align-items:center;gap:10px;background:#202e3e;color:#d6dee8;font-size:10px}
+.private-top>span:first-child{color:#d9a64f}
+.private-close{margin-left:auto;color:#8b98a8;font-size:16px}
+.private-content{min-height:265px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#263343,#17222e 70%)}
+.private-icon{width:48px;height:48px;border:1px solid #d9a64f;border-radius:50%;display:grid;place-items:center;color:#e5b55f;font-size:20px;margin-bottom:13px}
+.private-content strong{font:600 18px 'Space Grotesk'}
+.private-content>span{font-size:10px;color:#929eac;margin-top:3px}
+.timer-box{display:flex;flex-direction:column;align-items:center;border:1px solid #ffffff1b;border-radius:4px;padding:10px 28px;margin-top:18px}
+.timer-box small{font-size:8px;letter-spacing:1.4px;color:#d9a64f}
+.timer-box b{font:600 25px 'Space Grotesk';margin:3px}
+.timer-box>span{font-size:9px;color:#8f9baa}
+.private-bottom{display:flex;justify-content:space-between;padding:10px 13px;color:#8492a1;font-size:8px;letter-spacing:1px}
+.visual-caption{color:#83909f;font-size:8px;letter-spacing:1.5px;margin-top:15px}
+.tab-manager{background:#1a2735;border:1px solid #354657;padding:18px;border-radius:4px}
+.manager-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.manager-title strong{font:600 17px 'Space Grotesk'}
+.manager-title span{font-size:9px;color:#95a2b0}
+.tab-row{display:flex;align-items:center;gap:10px;padding:12px 9px;border-top:1px solid #ffffff0d;font-size:10px;color:#c5cdd6}
+.tab-row>b{margin-left:auto;font-size:8px;letter-spacing:.7px}
+.tab-favicon{color:#d9ad62}
+.tab-row.active>b{color:#82b9a0}
+.tab-row.sleeping{color:#8290a0}
+.tab-row.sleeping>b{color:#d9ad62}
+.hibernate-action{margin-top:17px;padding:12px;background:#263746;border:1px solid #405466;border-radius:3px;text-align:center;color:#e4b65e;font-size:10px}
+.hibernate-action span{margin-right:7px}
+.themes-section{background:#0b1019;padding-top:105px;padding-bottom:110px}
+.themes-copy{max-width:630px;margin-bottom:42px}
+.themes-copy h2{margin:16px 0}
+.themes-copy>p{max-width:570px}
+.text-link{display:inline-flex;gap:12px;color:#e5b45e;font-size:12px;font-weight:600;margin-top:17px}
+.theme-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.theme-card{height:225px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden;border:1px solid #ffffff18}
+.theme-card>span,.theme-card>small{font-size:8px;letter-spacing:1.4px;color:#c2c8d0}
+.theme-card>b{font:600 17px 'Space Grotesk';margin-top:auto;z-index:1}
+.theme-card>small{margin-top:4px;z-index:1}
+.theme-night{background:linear-gradient(145deg,#263c4a,#111a2a)}
+.theme-violet{background:linear-gradient(145deg,#49375d,#1b1b32)}
+.theme-amber{background:linear-gradient(145deg,#75502e,#24202a)}
+.theme-orb{position:absolute;width:125px;height:125px;border-radius:50%;top:32px;right:25px;background:radial-gradient(circle at 35% 30%,#9cc4c0,#426a75 45%,#1c2a3b 75%);opacity:.8}
+.theme-violet .theme-orb{background:radial-gradient(circle at 35% 30%,#e3c4e9,#9273b4 48%,#3c315b 78%)}
+.theme-amber .theme-orb{background:radial-gradient(circle at 35% 30%,#f1d09a,#bd8950 48%,#4b3027 78%)}
+.download-section{background:#111a25;padding-top:110px;padding-bottom:95px}
+.download-heading{display:grid;grid-template-columns:1fr .8fr;gap:50px;align-items:end;margin-bottom:45px}
+.download-heading h2{margin-bottom:0}
+.download-heading>p{margin-bottom:5px}
+.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.download-card{padding:30px;background:#17222e;border:1px solid #ffffff16;min-height:440px}
+.download-card.recommended{border-color:#b88b48}
+.download-card-head{display:flex;justify-content:space-between;align-items:center;color:#d9ad62;font-size:9px;letter-spacing:1.4px;font-weight:700}
+.download-arrow{font-size:17px}
+.download-file-icon{width:49px;height:49px;display:grid;place-items:center;border:1px solid #c79a51;color:#e8b963;font:600 13px 'Space Grotesk';margin:24px 0 17px}
+.zip-icon{border-color:#758da3;color:#a7b9cb}
+.download-card h3{font-size:23px;margin:0 0 8px}
+.download-card code{font-size:10px;color:#d9ad62;background:#ffffff09;padding:5px 7px}
+.download-card>p{font-size:12px;line-height:1.9;color:#a4afbb;max-width:430px;margin:17px 0}
+.download-card ul{margin:15px 0 22px}
+.download-card li{margin:7px 0;font-size:10px}
+.download-card .button{margin-top:5px}
+.system-note{display:flex;align-items:center;gap:15px;border:1px solid #ffffff13;padding:18px 20px;margin-top:28px}
+.system-note>span{font-size:24px;color:#d9ad62}
+.system-note div{display:flex;flex-direction:column;gap:3px}
+.system-note b{font-size:9px;letter-spacing:1.4px;color:#d9ad62}
+.system-note small{font-size:11px;color:#aab4bf}
+.release-note{text-align:center;color:#788697;font-size:9px;margin-top:22px}
+.faq-section{background:#0b1019;display:grid;grid-template-columns:.75fr 1.25fr;gap:10%;padding-top:110px;padding-bottom:120px}
+.faq-heading h2{margin-top:17px}
+.faq-heading>p{font-size:11px}
+.faq-list{border-top:1px solid #ffffff20}
+.faq-item{border-bottom:1px solid #ffffff20}
+.faq-item summary{list-style:none;display:flex;align-items:center;gap:17px;padding:20px 0;cursor:pointer}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-index{font-size:9px;color:#d9ad62;letter-spacing:1px}
+.faq-item summary strong{font:500 13px 'DM Sans';flex:1}
+.faq-plus{font-size:19px;color:#d9ad62;transition:transform .2s}
+.faq-item[open] .faq-plus{transform:rotate(45deg)}
+.faq-item>p{font-size:12px;color:#9eabb9;line-height:1.9;margin:0 25px 20px 35px;max-width:600px}
+.closing-section{text-align:center;padding:100px 20px 110px;background:#111a25;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d}
+.closing-mark{font:700 62px 'Space Grotesk';color:#d9a64f;line-height:1;margin-bottom:23px}
+.closing-section h2{font-size:clamp(36px,4vw,54px);margin:15px 0}
+.closing-section>p{font-size:13px;color:#a4afbb;margin:15px auto 27px}
+.site-footer{padding:35px 7.5% 22px;background:#0b1019}
+.footer-main{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:28px}
+.footer-main>p{font-size:11px;color:#8995a4}
+.footer-main>a:last-child{font-size:11px;color:#d9ad62}
+.footer-bottom{display:flex;justify-content:space-between;border-top:1px solid #ffffff13;padding-top:18px;color:#758293;font-size:9px;letter-spacing:.5px}
+
+.complete-section{background:#171521;padding-top:90px;padding-bottom:95px}
+.complete-heading{max-width:700px;margin-bottom:38px}
+.complete-heading h2{font:600 clamp(30px,3.5vw,43px) 'Space Grotesk';letter-spacing:-1.5px;margin:12px 0}
+.complete-heading>p{color:#a5a0b1;font-size:12px;line-height:1.8}
+.complete-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:0}
+.complete-item{display:flex;gap:12px;padding:14px 0;border-top:1px solid #ffffff25;min-height:100px}
+.complete-index{font-size:9px;color:#d9a64f;letter-spacing:1px;padding-top:2px}
+.complete-item h3{font:600 12px 'DM Sans';margin:0 0 5px;color:#f0edf3}
+.complete-item p{font-size:10px;line-height:1.7;color:#aaa5b3;margin:0}
+.complete-previews{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:48px}
+.preview-panel{min-width:0}
+.preview-window{height:205px;border:1px solid #51495c;border-radius:8px;overflow:hidden;background:#11101a}
+.preview-bar{height:28px;background:#252231;border-bottom:1px solid #ffffff15;display:flex;align-items:center;gap:5px;padding:0 10px}
+.preview-bar>span{width:5px;height:5px;border-radius:50%;background:#8c8199}
+.preview-bar>b{font-size:8px;font-weight:500;color:#bdb5c7;margin-left:9px}
+.preview-page{height:177px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#27313b,#11101a 75%)}
+.preview-logo{font:700 35px 'Space Grotesk';color:#e3ad57}
+.preview-page>strong{font:600 15px 'Space Grotesk';margin:2px 0 12px}
+.preview-address{width:60%;padding:7px 10px;border:1px solid #ffffff25;border-radius:4px;color:#a6a1b0;font-size:9px}
+.preview-tabs{display:flex;gap:9px;margin-top:17px}
+.preview-tabs i{width:22px;height:22px;border-radius:5px;background:#33404a;border:1px solid #65717a}
+.preview-panel>p{font-size:10px;line-height:1.7;color:#aaa5b3;margin-top:10px}
+.settings-preview{background:#d9dbe4;border-color:#9999aa}
+.settings-preview .preview-bar{background:#c9cbd7}
+.settings-preview .preview-bar>span{background:#85889b}
+.settings-preview .preview-bar>b{color:#333849}
+.settings-page{height:177px;display:grid;grid-template-columns:65px 1fr;color:#303344}
+.settings-sidebar{background:#c6c8d4;padding:17px 12px;display:flex;flex-direction:column;gap:13px}
+.settings-sidebar i{height:5px;width:35px;border-radius:4px;background:#9095a8}
+.settings-sidebar i:first-child{background:#747caa}
+.settings-content{padding:18px 15px}
+.settings-content>strong{display:block;font-size:12px}
+.settings-content>small{font-size:8px;color:#65697a}
+.theme-swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:15px}
+.theme-swatches i{height:13px;border-radius:3px;background:linear-gradient(90deg,#e65b76,#efaa43)}
+.theme-swatches i:nth-child(2){background:linear-gradient(90deg,#7b5bd2,#d65ca6)}
+.theme-swatches i:nth-child(3){background:linear-gradient(90deg,#26a8bb,#66c9c2)}
+.theme-swatches i:nth-child(4){background:linear-gradient(90deg,#6cae65,#c4cf65)}
+.theme-swatches i:nth-child(5){background:linear-gradient(90deg,#b88c48,#e3c078)}
+.theme-swatches i:nth-child(6){background:linear-gradient(90deg,#c55b70,#e88e9d)}
+.theme-previews{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.theme-previews b{height:42px;border-radius:4px;background:linear-gradient(145deg,#293b56,#101a2d)}
+.theme-previews b:nth-child(2){background:linear-gradient(145deg,#743d48,#ed9148)}
+.theme-previews b:nth-child(3){background:linear-gradient(145deg,#3c7189,#d7b96e)}
+.free-download{margin-top:48px;padding:25px 28px;border:1px solid #ffffff25;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.free-download h3{font:600 19px 'Space Grotesk';margin:8px 0 4px}
+.free-download p{font-size:11px;color:#aaa5b3;margin:0}
+.free-download .button{flex-shrink:0}
+@media(max-width:700px){
+ .complete-section{padding-top:70px;padding-bottom:70px}
+ .complete-grid{grid-template-columns:1fr}
+ .complete-item{min-height:0;padding:13px 0}
+ .complete-previews{grid-template-columns:1fr;gap:18px;margin-top:32px}
+ .preview-window{height:190px}
+ .preview-page,.settings-page{height:162px}
+ .free-download{align-items:flex-start;flex-direction:column;padding:22px}
+}
+
+/* KIOSY LIVING BROWSER PREVIEW */
+.hero-art{isolation:isolate}
+.hero-art::before{content:"";position:absolute;inset:-35px;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,#e8b65e55 1px,transparent 2px),radial-gradient(circle at 78% 18%,#ffffff55 1px,transparent 2px),radial-gradient(circle at 65% 75%,#e8b65e44 1px,transparent 2px),radial-gradient(circle at 28% 82%,#ffffff44 1px,transparent 2px);background-size:180px 160px;animation:kiosy-stars 12s ease-in-out infinite alternate}
+.browser-frame{position:relative;animation:kiosy-float 6s ease-in-out infinite;transform-origin:50% 50%}
+.browser-frame::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:8px;background:linear-gradient(110deg,transparent 30%,#ffffff0a 45%,#e5b45e18 50%,#ffffff08 55%,transparent 70%);transform:translateX(-130%);animation:kiosy-sweep 8s ease-in-out infinite}
+.browser-home>img{animation:kiosy-logo-float 3.5s ease-in-out infinite;filter:drop-shadow(0 0 10px #e6ad5760);transition:filter .3s}
+.browser-frame:hover .browser-home>img{filter:drop-shadow(0 0 20px #e6ad57aa)}
+.mock-tab:not(.inactive){animation:kiosy-tab-glow 3s ease-in-out infinite}
+.mock-search{position:relative;overflow:hidden;animation:kiosy-search-glow 3.5s ease-in-out infinite}
+.mock-search::after{content:"";display:inline-block;height:11px;width:1px;background:#e6b45c;vertical-align:middle;margin-left:5px;animation:kiosy-cursor 1s steps(2,end) infinite}
+.mock-shortcuts span{display:inline-block;animation:kiosy-shortcut 3s ease-in-out infinite}
+.mock-shortcuts span:nth-child(2){animation-delay:.5s}
+.mock-shortcuts span:nth-child(3){animation-delay:1s}
+.browser-status>span:first-child{animation:kiosy-status 2s ease-in-out infinite}
+@keyframes kiosy-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes kiosy-logo-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes kiosy-sweep{0%,18%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+@keyframes kiosy-tab-glow{0%,100%{background:#253343}50%{background:#304052}}
+@keyframes kiosy-search-glow{0%,100%{border-color:#ffffff25;box-shadow:0 0 0 transparent}50%{border-color:#d9a64f88;box-shadow:0 0 16px #d9a64f18}}
+@keyframes kiosy-cursor{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes kiosy-shortcut{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-4px);opacity:1}}
+@keyframes kiosy-status{0%,100%{opacity:.65}50%{opacity:1;filter:drop-shadow(0 0 5px #80b8a3)}}
+@keyframes kiosy-stars{from{transform:translate3d(0,0,0)}to{transform:translate3d(12px,-10px,0)}}
+@media(prefers-reduced-motion:reduce){
+ .browser-frame,.browser-frame::after,.browser-home>img,.mock-tab,.mock-search,.mock-search::after,.mock-shortcuts span,.browser-status>span:first-child,.hero-art::before{animation:none!important}
+}
+
+/* LIVING FEATURE SHOWCASES */
+.private-icon{animation:private-pulse 2.4s ease-in-out infinite;box-shadow:0 0 0 0 #e5b45e00}
+.timer-box{animation:timer-light 3s ease-in-out infinite}
+.timer-box b{animation:timer-tick 1s steps(2,end) infinite}
+.private-window{position:relative;overflow:hidden}
+.private-window::after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(115deg,transparent 35%,#e5b45e0d 48%,#ffffff13 51%,transparent 65%);transform:translateX(-120%);animation:private-sweep 7s ease-in-out infinite}
+.tab-row{transition:background .3s,transform .3s}
+.tab-row.active{animation:tab-active 3s ease-in-out infinite}
+.tab-row.sleeping{animation:tab-sleep 4s ease-in-out infinite}
+.tab-row.sleeping:nth-of-type(3){animation-delay:.6s}
+.tab-row.sleeping:nth-of-type(4){animation-delay:1.2s}
+.tab-row.sleeping:nth-of-type(5){animation-delay:1.8s}
+.hibernate-action{animation:hibernate-glow 3s ease-in-out infinite;transition:background .25s,transform .25s}
+.hibernate-action:hover{transform:translateY(-2px);background:#344b5c}
+.preview-window{position:relative;transition:transform .35s,border-color .35s,box-shadow .35s}
+.preview-panel:hover .preview-window{transform:translateY(-5px);border-color:#d9a64f88;box-shadow:0 15px 35px #0004}
+.preview-page{position:relative;overflow:hidden}
+.preview-page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff0c 50%,transparent 65%);transform:translateX(-120%);animation:preview-sweep 6s ease-in-out infinite}
+.preview-logo{animation:preview-logo-float 3s ease-in-out infinite;text-shadow:0 0 18px #d9a64f66}
+.preview-address{animation:preview-search 3.5s ease-in-out infinite}
+.preview-tabs i{animation:preview-tab 2.8s ease-in-out infinite}
+.preview-tabs i:nth-child(2){animation-delay:.45s}
+.preview-tabs i:nth-child(3){animation-delay:.9s}
+.settings-content{overflow:hidden}
+.theme-swatches i{animation:swatch-glow 3.5s ease-in-out infinite;transition:transform .25s,filter .25s}
+.theme-swatches i:nth-child(2){animation-delay:.35s}
+.theme-swatches i:nth-child(3){animation-delay:.7s}
+.theme-swatches i:nth-child(4){animation-delay:1.05s}
+.theme-swatches i:nth-child(5){animation-delay:1.4s}
+.theme-swatches i:nth-child(6){animation-delay:1.75s}
+.theme-swatches i:hover{transform:scaleY(1.35);filter:brightness(1.3)}
+.theme-previews b{animation:theme-preview-float 4s ease-in-out infinite}
+.theme-previews b:nth-child(2){animation-delay:.7s}
+.theme-previews b:nth-child(3){animation-delay:1.4s}
+.theme-card{transition:transform .35s,filter .35s}
+.theme-card:hover{transform:translateY(-7px);filter:brightness(1.12)}
+.theme-card .theme-orb{animation:theme-orb-drift 7s ease-in-out infinite alternate}
+.theme-card:nth-child(2) .theme-orb{animation-delay:1s}
+.theme-card:nth-child(3) .theme-orb{animation-delay:2s}
+@keyframes private-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #e5b45e00}50%{transform:scale(1.08);box-shadow:0 0 24px #e5b45e33}}
+@keyframes timer-light{0%,100%{border-color:#ffffff1b;box-shadow:0 0 0 #e5b45e00}50%{border-color:#e5b45e88;box-shadow:0 0 22px #e5b45e12}}
+@keyframes timer-tick{0%,100%{opacity:1}50%{opacity:.86}}
+@keyframes private-sweep{0%,15%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+@keyframes tab-active{0%,100%{background:transparent}50%{background:#80b9a00a}}
+@keyframes tab-sleep{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes hibernate-glow{0%,100%{box-shadow:0 0 0 #d9a64f00;border-color:#405466}50%{box-shadow:0 0 18px #d9a64f20;border-color:#b88b4866}}
+@keyframes preview-sweep{0%,15%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+@keyframes preview-logo-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes preview-search{0%,100%{border-color:#ffffff25}50%{border-color:#d9a64f88}}
+@keyframes preview-tab{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-4px);opacity:1}}
+@keyframes swatch-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2)}}
+@keyframes theme-preview-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes theme-orb-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-9px,8px) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){
+ .private-icon,.timer-box,.timer-box b,.private-window::after,.tab-row,.hibernate-action,.preview-page::after,.preview-logo,.preview-address,.preview-tabs i,.theme-swatches i,.theme-previews b,.theme-card .theme-orb{animation:none!important}
+}
+
+/* KIOSY DEEP SPACE BACKGROUND */
+.hero{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ background-color:#070d18!important;
+ background-image:
+ radial-gradient(ellipse at 75% 35%,#14263a 0%,transparent 42%),
+ radial-gradient(ellipse at 12% 80%,#101b30 0%,transparent 45%),
+ linear-gradient(145deg,#070b14 0%,#0b1422 55%,#080d18 100%)!important;
+}
+.hero::before{
+ content:"";
+ position:absolute;
+ z-index:0;
+ inset:-15%;
+ pointer-events:none;
+ opacity:.8;
+ background-image:
+ radial-gradient(1px 1px at 8% 16%,#d8e8ff 99%,transparent),
+ radial-gradient(1px 1px at 23% 72%,#9db8d8 99%,transparent),
+ radial-gradient(1.5px 1.5px at 39% 31%,#ffffff 99%,transparent),
+ radial-gradient(1px 1px at 55% 84%,#b8d4ef 99%,transparent),
+ radial-gradient(1px 1px at 68% 13%,#ffffff 99%,transparent),
+ radial-gradient(1.5px 1.5px at 83% 61%,#c4dafa 99%,transparent),
+ radial-gradient(1px 1px at 94% 28%,#ffffff 99%,transparent),
+ radial-gradient(1px 1px at 48% 53%,#8daacb 99%,transparent);
+ background-size:370px 290px;
+ animation:space-stars-drift 55s linear infinite;
+}
+.hero::after{
+ content:"";
+ position:absolute;
+ z-index:0;
+ width:11px;
+ height:11px;
+ left:12%;
+ top:22%;
+ border-radius:50%;
+ pointer-events:none;
+ background:radial-gradient(circle at 35% 30%,#d5e8ff 0%,#7195bd 35%,#263b59 72%,#101b2b 100%);
+ box-shadow:0 0 18px #8ab8e955,0 0 55px #5d8fca22;
+ animation:space-planet-one 23s ease-in-out infinite alternate;
+}
+.hero>*{position:relative;z-index:1}
+.hero-art::after{
+ content:"";
+ position:absolute;
+ width:7px;
+ height:7px;
+ right:8%;
+ top:8%;
+ border-radius:50%;
+ pointer-events:none;
+ background:radial-gradient(circle at 35% 30%,#e8f2ff,#7996b7 55%,#253b58);
+ box-shadow:0 0 16px #8ab8e977,0 0 40px #7198c533;
+ animation:space-planet-two 31s ease-in-out infinite alternate;
+}
+@keyframes space-stars-drift{
+ 0%{transform:translate3d(0,0,0)}
+ 25%{transform:translate3d(18px,-12px,0)}
+ 53%{transform:translate3d(-9px,17px,0)}
+ 78%{transform:translate3d(13px,8px,0)}
+ 100%{transform:translate3d(-15px,-10px,0)}
+}
+@keyframes space-planet-one{
+ 0%{transform:translate(0,0) scale(.9)}
+ 28%{transform:translate(55px,28px) scale(1.1)}
+ 62%{transform:translate(28px,85px) scale(.8)}
+ 100%{transform:translate(105px,45px) scale(1)}
+}
+@keyframes space-planet-two{
+ 0%{transform:translate(0,0)}
+ 35%{transform:translate(-35px,45px)}
+ 70%{transform:translate(-75px,12px)}
+ 100%{transform:translate(-25px,-38px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero::before,.hero::after,.hero-art::after{animation:none!important}
+}
+@media(max-width:900px){
+ .site-header{padding:0 5%;height:72px}
+ .main-nav{gap:15px}
+ .hero{padding:75px 6%;gap:35px}
+ .section{padding-left:7%;padding-right:7%}
+ .detail-section{padding-left:7%;padding-right:7%;gap:5%}
+}
+@media(max-width:700px){
+ .site-header{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 5%;gap:12px}
+ .brand img{width:35px;height:29px}
+ .brand{font-size:13px}
+ .main-nav{order:3;width:100%;justify-content:space-between;gap:8px;padding:9px 0 3px;border-top:1px solid #ffffff10;font-size:10px}
+ .header-actions{gap:12px}
+ .header-button{padding:8px 11px}
+ .hero{grid-template-columns:1fr;padding:75px 6% 65px;gap:40px}
+ h1{font-size:clamp(43px,11vw,62px);letter-spacing:-2.5px}
+ .hero-art{max-width:580px;width:100%;margin:auto}
+ .browser-home{height:270px}
+ .intro-layout{grid-template-columns:1fr;gap:10px}
+ .intro-layout h2,.section-heading h2,.detail-copy h2,.themes-copy h2,.download-heading h2,.faq-heading h2{font-size:38px}
+ .section{padding:75px 6%}
+ .feature-grid{grid-template-columns:1fr}
+ .feature-card{min-height:210px}
+ .detail-section{grid-template-columns:1fr;padding:75px 6%;gap:35px}
+ .hibernate-section .detail-visual{order:2}
+ .theme-gallery{grid-template-columns:1fr}
+ .theme-card{height:190px}
+ .download-heading{grid-template-columns:1fr;gap:12px}
+ .download-grid{grid-template-columns:1fr}
+ .download-card{min-height:0;padding:25px}
+ .faq-section{grid-template-columns:1fr;gap:35px}
+ .footer-main{align-items:flex-start;flex-direction:column;gap:10px}
+ .footer-bottom{gap:10px;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ :global(html){scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important}
+}
+</style>
