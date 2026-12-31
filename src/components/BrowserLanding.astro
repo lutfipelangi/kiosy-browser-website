@@ -426,7 +426,7 @@ const baseUrl = 'https://browser.kiosy.my.id';
     </section>
 
     <section class="closing-section">
-      <div class="closing-mark">K</div>
+      <img class="closing-mark" src="/kiosy-browser-logo.png" alt="Logo Kiosy Browser" />
       <div class="section-kicker">KIOSY BROWSER</div>
       <h2 set:html={t.closingTitle}></h2>
       <p>{t.closingText}</p>
@@ -622,7 +622,7 @@ h1 span,h2 span{color:#e3ad57}
 .faq-item[open] .faq-plus{transform:rotate(45deg)}
 .faq-item>p{font-size:12px;color:#9eabb9;line-height:1.9;margin:0 25px 20px 35px;max-width:600px}
 .closing-section{text-align:center;padding:100px 20px 110px;background:#111a25;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d}
-.closing-mark{font:700 62px 'Space Grotesk';color:#d9a64f;line-height:1;margin-bottom:23px}
+.closing-mark{display:block;width:76px;height:76px;object-fit:contain;margin:0 auto 23px}
 .closing-section h2{font-size:clamp(36px,4vw,54px);margin:15px 0}
 .closing-section>p{font-size:13px;color:#a4afbb;margin:15px auto 27px}
 .site-footer{padding:35px 7.5% 22px;background:#0b1019}
