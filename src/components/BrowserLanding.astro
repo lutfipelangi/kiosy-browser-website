@@ -1,7 +1,8 @@
 ---
 const { lang = 'id' } = Astro.props;
 const en = lang === 'en';
-const releaseUrl = 'https://github.com/lutfipelangi/KiosyBrowser/releases/latest';
+const installerUrl = 'https://github.com/lutfipelangi/KiosyBrowser/releases/latest/download/KiosyBrowser-Setup.exe';
+const portableUrl = 'https://github.com/lutfipelangi/KiosyBrowser/releases/latest/download/KiosyBrowser.exe';
 const base = en ? '/en/' : '/';
 
 const t = en ? {
@@ -40,7 +41,7 @@ const t = en ? {
   settings: 'Open browser settings',
   downloadLabel: 'READY WHEN YOU ARE',
   downloadTitle: 'Choose how<br /><span>you get started.</span>',
-  downloadText: 'Download Kiosy Browser for Windows 10 and Windows 11 (64-bit). Both options are available from the official release page.',
+  downloadText: 'Download Kiosy Browser directly for Windows 10 and Windows 11 (64-bit).',
   recommended: 'RECOMMENDED',
   installerTitle: 'Windows Installer',
   installerFile: 'KiosyBrowser-Setup.exe',
@@ -49,9 +50,9 @@ const t = en ? {
   installerButton: 'Download Installer',
   portableLabel: 'NO INSTALLATION',
   portableTitle: 'Portable Edition',
-  portableFile: 'KiosyBrowser-Portable.zip',
-  portableText: 'Prefer not to install? Download the ZIP archive, extract its contents and run the browser.',
-  portablePoints: ['No installation wizard', 'Extract and run', 'Convenient for portable use'],
+  portableFile: 'KiosyBrowser.exe',
+  portableText: 'Prefer not to install? Download the standalone EXE and run the browser directly.',
+  portablePoints: ['No installation wizard', 'Run directly', 'Convenient for portable use'],
   portableButton: 'Download Portable',
   requirements: 'SYSTEM REQUIREMENTS',
   requirementText: 'Windows 10 or Windows 11 · 64-bit',
@@ -60,10 +61,10 @@ const t = en ? {
   faq: [
     ['What is Kiosy Browser?', 'Kiosy Browser is a Windows web browser designed around a lightweight, focused browsing experience and practical tab management features.'],
     ['Which operating systems are supported?', 'Kiosy Browser is intended for Windows 10 and Windows 11, 64-bit.'],
-    ['What is the difference between Installer and Portable?', 'The Installer uses a standard Windows installation process and creates shortcuts. The Portable edition comes as a ZIP archive that you extract before running.'],
+    ['What is the difference between Installer and Portable?', 'The Installer uses a standard Windows installation process and creates shortcuts. The Portable edition is a standalone EXE that you can run directly without installation.'],
     ['What does Flash Tabs do?', 'Flash Tabs is a private tab feature that closes automatically after a selected timer and clears its browsing history and cookies when it closes.'],
     ['Does Hibernate close my tabs?', 'No. Hibernate puts inactive tabs to sleep without closing them, so you can return to them later.'],
-    ['Where can I get the latest version?', 'Use the official GitHub Releases page linked on this website to find the latest available version and its download files.'],
+    ['Where can I get the latest version?', 'Use the download buttons on this website to get the latest version directly.'],
   ],
   closingTitle: 'Make room for<br /><span>a better browsing day.</span>',
   closingText: 'Discover a more focused way to explore the web with Kiosy Browser.',
@@ -107,7 +108,7 @@ const t = en ? {
   settings: 'Buka pengaturan browser',
   downloadLabel: 'SIAP SAAT KAMU BUTUHKAN',
   downloadTitle: 'Pilih cara<br /><span>memulai.</span>',
-  downloadText: 'Unduh Kiosy Browser untuk Windows 10 dan Windows 11 (64-bit). Kedua pilihan tersedia melalui halaman rilis resmi.',
+  downloadText: 'Unduh langsung Kiosy Browser untuk Windows 10 dan Windows 11 (64-bit) dari website resmi.',
   recommended: 'DIREKOMENDASIKAN',
   installerTitle: 'Windows Installer',
   installerFile: 'KiosyBrowser-Setup.exe',
@@ -116,9 +117,9 @@ const t = en ? {
   installerButton: 'Unduh Installer',
   portableLabel: 'TANPA INSTALASI',
   portableTitle: 'Edisi Portable',
-  portableFile: 'KiosyBrowser-Portable.zip',
-  portableText: 'Tidak ingin melakukan instalasi? Unduh arsip ZIP, ekstrak isinya, kemudian jalankan browser.',
-  portablePoints: ['Tanpa proses instalasi', 'Ekstrak lalu jalankan', 'Praktis untuk penggunaan portable'],
+  portableFile: 'KiosyBrowser.exe',
+  portableText: 'Tidak ingin melakukan instalasi? Unduh file EXE portable dan jalankan browser secara langsung.',
+  portablePoints: ['Tanpa proses instalasi', 'Jalankan langsung tanpa instalasi', 'Praktis untuk penggunaan portable'],
   portableButton: 'Unduh Portable',
   requirements: 'PERSYARATAN SISTEM',
   requirementText: 'Windows 10 atau Windows 11 · 64-bit',
@@ -127,10 +128,10 @@ const t = en ? {
   faq: [
     ['Apa itu Kiosy Browser?', 'Kiosy Browser adalah browser web untuk Windows yang dirancang dengan pengalaman browsing ringan, fokus, dan fitur pengelolaan tab yang praktis.'],
     ['Sistem operasi apa yang didukung?', 'Kiosy Browser ditujukan untuk Windows 10 dan Windows 11 versi 64-bit.'],
-    ['Apa perbedaan Installer dan Portable?', 'Installer menggunakan proses instalasi Windows standar dan membuat shortcut. Edisi Portable tersedia dalam arsip ZIP yang perlu diekstrak sebelum dijalankan.'],
+    ['Apa perbedaan Installer dan Portable?', 'Installer menggunakan proses instalasi Windows standar dan membuat shortcut. Edisi Portable berupa file EXE mandiri yang dapat langsung dijalankan tanpa instalasi.'],
     ['Apa fungsi Flash Tabs?', 'Flash Tabs adalah fitur tab privat yang akan tertutup otomatis setelah timer yang dipilih berakhir dan membersihkan riwayat browsing serta cookie ketika ditutup.'],
     ['Apakah Hibernate menutup tab?', 'Tidak. Hibernate menidurkan tab yang tidak aktif tanpa menutupnya sehingga kamu dapat menggunakannya kembali nanti.'],
-    ['Di mana mendapatkan versi terbaru?', 'Gunakan halaman GitHub Releases resmi yang tersedia melalui tautan di website ini untuk menemukan versi terbaru dan file unduhannya.'],
+    ['Di mana mendapatkan versi terbaru?', 'Gunakan tombol unduh di website ini untuk mendapatkan versi terbaru secara langsung.'],
   ],
   closingTitle: 'Beri ruang untuk<br /><span>hari browsing yang lebih baik.</span>',
   closingText: 'Temukan pengalaman menjelajah web yang lebih fokus bersama Kiosy Browser.',
@@ -170,7 +171,7 @@ const baseUrl = 'https://browser.kiosy.my.id';
     </nav>
     <div class="header-actions">
       <a class="language" href={en ? '/' : '/en/'}>{en ? 'ID' : 'EN'}</a>
-      <a class="header-button" href={releaseUrl}>{t.download} <span>↗</span></a>
+      <a class="header-button" href={installerUrl}>{t.download} <span>↗</span></a>
     </div>
   </header>
 
@@ -181,7 +182,7 @@ const baseUrl = 'https://browser.kiosy.my.id';
         <h1 set:html={t.title}></h1>
         <p>{t.intro}</p>
         <div class="hero-actions">
-          <a class="button button-gold" href={releaseUrl}>{t.cta} <span>↗</span></a>
+          <a class="button button-gold" href={installerUrl}>{t.cta} <span>↗</span></a>
           <a class="button button-outline" href="#features">{t.explore} <span>↓</span></a>
         </div>
         <div class="platform"><span class="windows-symbol">⊞</span>{t.platform}</div>
@@ -315,7 +316,7 @@ const baseUrl = 'https://browser.kiosy.my.id';
           [en ? 'Keyboard shortcut' : 'Pintasan keyboard', en ? 'Open Flash Tabs quickly with Ctrl + Shift + E.' : 'Buka Flash Tabs dengan cepat menggunakan Ctrl + Shift + E.'],
           [en ? 'Windows support' : 'Dukungan Windows', en ? 'Designed for Windows 10 and Windows 11, 64-bit.' : 'Dirancang untuk Windows 10 dan Windows 11, 64-bit.'],
           [en ? 'Installer edition' : 'Versi Installer', en ? 'Install the browser with Desktop and Start Menu shortcuts.' : 'Instal browser dengan shortcut Desktop dan Start Menu.'],
-          [en ? 'Portable edition' : 'Versi Portable', en ? 'Download the ZIP archive, extract it and run the browser.' : 'Unduh arsip ZIP, ekstrak, lalu jalankan browser.']
+          [en ? 'Portable edition' : 'Versi Portable', en ? 'Download the standalone EXE and run the browser directly.' : 'Unduh file EXE portable dan jalankan browser secara langsung.']
         ].map(([title, description], i) => (
           <article class="complete-item">
             <span class="complete-index">{String(i + 1).padStart(2, '0')}</span>
@@ -359,9 +360,9 @@ const baseUrl = 'https://browser.kiosy.my.id';
         <div>
           <span class="section-kicker">{en ? 'NO COST TO GET STARTED' : 'TANPA BIAYA UNTUK MEMULAI'}</span>
           <h3>{en ? 'Kiosy Browser is free to download.' : 'Kiosy Browser gratis untuk diunduh.'}</h3>
-          <p>{en ? 'Choose the installer or portable edition from the official release page.' : 'Pilih versi Installer atau Portable melalui halaman rilis resmi.'}</p>
+          <p>{en ? 'Choose the Windows installer or portable EXE to download directly.' : 'Pilih Installer atau EXE Portable untuk mengunduh langsung.'}</p>
         </div>
-        <a class="button button-gold" href={releaseUrl}>{en ? 'Free Download' : 'Download Gratis'} <span>↗</span></a>
+        <a class="button button-gold" href={installerUrl}>{en ? 'Free Download' : 'Download Gratis'} <span>↗</span></a>
       </div>
     </section>
 
@@ -395,7 +396,7 @@ const baseUrl = 'https://browser.kiosy.my.id';
           <code>{t.installerFile}</code>
           <p>{t.installerText}</p>
           <ul>{t.installerPoints.map(point => <li><span>✓</span>{point}</li>)}</ul>
-          <a class="button button-gold" href={releaseUrl}>{t.installerButton} <span>↗</span></a>
+          <a class="button button-gold" href={installerUrl}>{t.installerButton} <span>↗</span></a>
         </article>
         <article class="download-card">
           <div class="download-card-head"><span>{t.portableLabel}</span><span class="download-arrow">↗</span></div>
@@ -404,11 +405,11 @@ const baseUrl = 'https://browser.kiosy.my.id';
           <code>{t.portableFile}</code>
           <p>{t.portableText}</p>
           <ul>{t.portablePoints.map(point => <li><span>✓</span>{point}</li>)}</ul>
-          <a class="button button-outline" href={releaseUrl}>{t.portableButton} <span>↗</span></a>
+          <a class="button button-outline" href={portableUrl}>{t.portableButton} <span>↗</span></a>
         </article>
       </div>
       <div class="system-note"><span>⊞</span><div><b>{t.requirements}</b><small>{t.requirementText}</small></div></div>
-      <p class="release-note">Downloads are provided through the official Kiosy Browser release page.</p>
+      <p class="release-note">Downloads are delivered directly from the official Kiosy Browser releases.</p>
     </section>
 
     <section class="faq-section section" id="faq">
@@ -432,7 +433,7 @@ const baseUrl = 'https://browser.kiosy.my.id';
       <div class="section-kicker">KIOSY BROWSER</div>
       <h2 set:html={t.closingTitle}></h2>
       <p>{t.closingText}</p>
-      <a class="button button-gold" href={releaseUrl}>{t.closingButton} <span>↗</span></a>
+      <a class="button button-gold" href={installerUrl}>{t.closingButton} <span>↗</span></a>
     </section>
   </main>
 
