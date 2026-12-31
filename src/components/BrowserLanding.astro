@@ -155,6 +155,8 @@ const baseUrl = 'https://browser.kiosy.my.id';
   <link rel="canonical" href={`${baseUrl}${base}`} />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
   <header class="site-header">
     <a class="brand" href={base} aria-label="Kiosy Browser">
       <img src="/kiosy-browser-logo.png" alt="Kiosy Browser logo" />
@@ -891,4 +893,123 @@ h1 span,h2 span{color:#e3ad57}
  :global(html){scroll-behavior:auto}
  *,*::before,*::after{transition:none!important}
 }
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #d9a64f, #efc477);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  animation: progress-grow linear;
+  animation-timeline: scroll(root);
+}
+@keyframes progress-grow {
+  to { transform: scaleX(1); }
+}
+:global(body) {
+  overflow-x: hidden;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(12px);
+  background: #0b1019e6;
+}
+
+
+.hero-art, .detail-visual, .theme-gallery { perspective: 1200px; }
+.browser-frame, .private-window, .tab-manager, .theme-card { transform-style: preserve-3d; will-change: transform; }
+
+/* INTERACTIVE-SPOTLIGHT */
+.feature-card, .download-card, .theme-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.25s ease;
+}
+.feature-card::before, .download-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(350px circle at var(--mx, -999px) var(--my, -999px), rgba(217, 166, 79, 0.16), transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.feature-card:hover::before, .download-card:hover::before {
+  opacity: 1;
+}
+.feature-card:hover, .download-card:hover {
+  border-color: rgba(217, 166, 79, 0.5);
+}
 </style>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.fromTo(".browser-frame",
+    { scale: 1, rotateX: 0, rotateY: 0, y: 0 },
+    {
+      scale: 0.88, rotateX: 14, rotateY: -6, y: -50, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.5 }
+    }
+  );
+
+  gsap.utils.toArray(".detail-visual").forEach((el) => {
+    gsap.fromTo(el,
+      { scale: 0.82, rotateX: 18, y: 60, opacity: 0.25 },
+      {
+        scale: 1, rotateX: 0, y: 0, opacity: 1, ease: "none",
+        scrollTrigger: { trigger: el, start: "top 95%", end: "center 55%", scrub: 0.6 }
+      }
+    );
+  });
+
+  gsap.fromTo(".theme-card",
+    { scale: 0.85, rotateY: 20, opacity: 0, y: 40 },
+    {
+      scale: 1, rotateY: 0, opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "power3.out",
+      scrollTrigger: { trigger: ".theme-gallery", start: "top 85%", once: true }
+    }
+  );
+
+  gsap.fromTo(".closing-mark",
+    { scale: 0.6, rotateY: -35, opacity: 0.3 },
+    {
+      scale: 1.1, rotateY: 0, opacity: 1, ease: "none",
+      scrollTrigger: { trigger: ".closing-section", start: "top bottom", end: "center center", scrub: true }
+    }
+  );
+</script>
+
+<!-- INTERACTIVE-SPOTLIGHT-JS -->
+<script>
+  // Efek Spotlight mengikuti kursor di semua kartu
+  document.querySelectorAll(".feature-card, .download-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+      card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+    });
+  });
+
+  // Efek 3D Tilt real-time pada Mockup Browser di Hero mengikuti kursor
+  const hero = document.querySelector(".hero");
+  const frame = document.querySelector(".browser-frame");
+  if (hero && frame) {
+    hero.addEventListener("mousemove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      frame.style.transform = `perspective(1200px) rotateY(${x * 14}deg) rotateX(${-y * 12}deg)`;
+    });
+    hero.addEventListener("mouseleave", () => {
+      frame.style.transform = "perspective(1200px) rotateY(0deg) rotateX(0deg)";
+    });
+  }
+</script>
