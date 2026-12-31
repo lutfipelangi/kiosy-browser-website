@@ -150,10 +150,93 @@ const baseUrl = 'https://browser.kiosy.my.id';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b1019" />
-  <title>Kiosy Browser — {en ? 'Browse freely. Stay in control.' : 'Jelajahi web. Tetap pegang kendali.'}</title>
-  <meta name="description" content={t.intro} />
+
+  <title>{en ? 'Kiosy Browser for Windows | Lightweight & Fast' : 'Kiosy Browser untuk Windows | Browser Ringan & Cepat'}</title>
+  <meta
+    name="description"
+    content={en
+      ? 'Download Kiosy Browser free for Windows 10 and 11 (64-bit). Explore a lightweight Rust-based browser with Flash Tabs, Hibernate, and dynamic themes.'
+      : 'Unduh Kiosy Browser gratis untuk Windows 10 dan 11 (64-bit). Nikmati browser ringan berbasis Rust dengan Flash Tabs, Hibernate, dan tema dinamis.'}
+  />
+  <meta name="robots" content="index, follow" />
+
   <link rel="icon" href="/kiosy-browser.ico" sizes="any" />
   <link rel="canonical" href={`${baseUrl}${base}`} />
+  <link rel="alternate" hreflang="id-ID" href={`${baseUrl}/`} />
+  <link rel="alternate" hreflang="en-US" href={`${baseUrl}/en/`} />
+  <link rel="alternate" hreflang="x-default" href={`${baseUrl}/`} />
+  <link rel="sitemap" type="application/xml" href={`${baseUrl}/sitemap-index.xml`} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kiosy Browser" />
+  <meta
+    property="og:title"
+    content={en
+      ? 'Kiosy Browser for Windows | Lightweight & Fast'
+      : 'Kiosy Browser untuk Windows | Browser Ringan & Cepat'}
+  />
+  <meta
+    property="og:description"
+    content={en
+      ? 'A lightweight Windows browser with Flash Tabs, Hibernate, and dynamic themes.'
+      : 'Browser Windows yang ringan dengan Flash Tabs, Hibernate, dan tema dinamis.'}
+  />
+  <meta property="og:url" content={`${baseUrl}${base}`} />
+  <meta property="og:image" content={`${baseUrl}/kiosy-browser-logo.png`} />
+  <meta property="og:image:alt" content="Kiosy Browser logo" />
+  <meta property="og:locale" content={en ? 'en_US' : 'id_ID'} />
+  <meta property="og:locale:alternate" content={en ? 'id_ID' : 'en_US'} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content={en
+      ? 'Kiosy Browser for Windows | Lightweight & Fast'
+      : 'Kiosy Browser untuk Windows | Browser Ringan & Cepat'}
+  />
+  <meta
+    name="twitter:description"
+    content={en
+      ? 'A lightweight Windows browser with Flash Tabs, Hibernate, and dynamic themes.'
+      : 'Browser Windows yang ringan dengan Flash Tabs, Hibernate, dan tema dinamis.'}
+  />
+  <meta name="twitter:image" content={`${baseUrl}/kiosy-browser-logo.png`} />
+  <meta name="twitter:image:alt" content="Kiosy Browser logo" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Kiosy Browser',
+    applicationCategory: 'BrowserApplication',
+    operatingSystem: 'Windows 10, Windows 11 (64-bit)',
+    description: en
+      ? 'A lightweight Windows browser with Flash Tabs, Hibernate, and dynamic themes.'
+      : 'Browser Windows yang ringan dengan Flash Tabs, Hibernate, dan tema dinamis.',
+    url: `${baseUrl}${base}`,
+    downloadUrl: installerUrl,
+    image: `${baseUrl}/kiosy-browser-logo.png`,
+    inLanguage: en ? 'en-US' : 'id-ID',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    },
+    sameAs: 'https://github.com/lutfipelangi/KiosyBrowser'
+  })}></script>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.faq.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: answer
+      }
+    }))
+  })}></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>

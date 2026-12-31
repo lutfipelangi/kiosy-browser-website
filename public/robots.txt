@@ -1,0 +1,5 @@
+# Kiosy Browser - Crawler directives
+User-agent: *
+Allow: /
+
+Sitemap: https://browser.kiosy.my.id/sitemap-index.xml
